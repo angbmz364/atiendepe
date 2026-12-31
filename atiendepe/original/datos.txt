@@ -1,0 +1,35 @@
+     slug      |  legal_name   | display_name | locale | currency 
+---------------+---------------+--------------+--------+----------
+ minha-empresa | Minha Empresa | (empresa) | es     | BRL
+(1 row)
+
+         name         |         slug         | is_won | is_lost 
+----------------------+----------------------+--------+---------
+ Carrinho abandonado  | carrinho_abandonado  | f      | f
+ Aguardando pagamento | aguardando_pagamento | f      | f
+ Pago                 | pago                 | t      | f
+ Em separação         | em_separacao         | f      | f
+ Enviado              | enviado              | f      | f
+ Entregue             | entregue             | f      | f
+ Pós-venda            | pos_venda            | f      | f
+ Cancelado            | cancelado            | f      | t
+(8 rows)
+
+    name     |    slug     | category 
+-------------+-------------+----------
+ Consulta    | consulta    | consulta
+ Reunião     | reuniao     | reuniao
+ Atendimento | atendimento | outro
+(3 rows)
+
+  app_name   | accent_hex | accent_dark_hex | logo_path | logo_dark_path | favicon_path 
+-------------+------------+-----------------+-----------+----------------+--------------
+ DeskcommCRM |            |                 |           |                | 
+(1 row)
+
+     name      |                                                                                                                   description                                                                                                                   |                                                                                                                                                                      matcher                                                                                                                                                                      
+---------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ objecao-preco | Playbook pra contornar objeção de preço no WhatsApp — diagnostica o motivo real por trás do "caro" antes de reagir, sem ceder desconto não autorizado.                                                                                          | {"any_keywords": ["caro", "tá caro", "está caro", "muito caro", "desconto", "abaixar o preço", "mais barato", "achei mais barato", "fora do meu orçamento", "não cabe no orçamento", "valor alto", "preço alto"], "probe_keywords": ["quanto custa", "qual o valor", "quanto é", "parcelamento", "condições de pagamento", "forma de pagamento"]}
+ agendamento   | Playbook pra marcar/remarcar horário (consulta, visita, sessão) — consulta a agenda real em dois passos (tipos e depois horários) pelas ferramentas quando elas existem, nunca inventa disponibilidade, e confirma por escrito antes de fechar. | {"any_keywords": ["agendar", "marcar horário", "marcar consulta", "marcar uma visita", "agenda", "que horas vocês", "horário disponível", "remarcar", "reagendar", "cancelar o horário", "desmarcar"], "probe_keywords": ["que horas", "qual dia", "tem vaga", "disponibilidade"]}
+(2 rows)
+
