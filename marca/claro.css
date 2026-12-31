@@ -1,3 +1,12 @@
 .text-text, .text-foreground {
   color: #11120f;
 }
+
+.bg-accent.text-accent-foreground, .bg-primary.text-primary-foreground {
+  background-color: #fece00;
+  color: #11120f;
+}
+
+.bg-accent.text-accent-foreground:hover, .bg-primary.text-primary-foreground:hover {
+  background-color: #e8bc00;
+}
