@@ -36,12 +36,14 @@ import { randomUUID } from "node:crypto";
 import type { NextRequest } from "next/server";
 
 import { ok, fail } from "@/lib/api/wrappers";
+import { criarDepsDoAvisoDeAgendamento } from "@/lib/agenda/aviso-de-agendamento.handler";
+import { enviarReportePorWhatsApp, textoDelResumen } from "@/lib/atiendepe/reporte-por-whatsapp";
 import { audit } from "@/lib/audit";
 import { autorizaCron } from "@/lib/auth/cron-auth";
 import { logger } from "@/lib/logger";
 import { normalizarIdioma } from "@/lib/i18n/idiomas";
 import { decisaoDoCron, diaAnterior, diaNoFuso, lerConfiguracao, type RelatorioExistente } from "@/lib/operacao/regras";
-import { gerarRelatorioDiario, TABELA_DOS_RELATORIOS } from "@/lib/operacao/relatorio-diario";
+import { gerarRelatorioDiario, TABELA_DOS_RELATORIOS, urlPublicaDoApp } from "@/lib/operacao/relatorio-diario";
 import { ehOperante, STATUS_OPERANTE } from "@/lib/organizacao/operante";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fusoUtilizavel } from "@/lib/tempo/fusos";
@@ -157,6 +159,14 @@ async function handle(req: NextRequest): Promise<Response> {
         if (r.gravou) {
           gravados += 1;
           contar(acao.motivo);
+          // AtiendePeru: el resumen llega al WhatsApp del dueño. Un fallo aquí no invalida el reporte.
+          try {
+            const enlace = `${urlPublicaDoApp()}/app/operacao/relatorios/${acao.dia}`;
+            contar(`whatsapp:${await enviarReportePorWhatsApp(await criarDepsDoAvisoDeAgendamento(), org.id, textoDelResumen(r.conteudo, acao.dia, enlace))}`);
+          } catch (err) {
+            contar("whatsapp:error");
+            logger.warn("[relatorio-operacao-diario] resumen no enviado", { organization_id: org.id, requestId });
+          }
           void audit({
             action: "operacao.relatorio_gerado",
             organizationId: org.id,
