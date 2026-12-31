@@ -18,14 +18,15 @@ rsync -a --no-owner --no-group ./ root@SERVIDOR:/opt/atiendepe/
 ssh root@SERVIDOR /opt/atiendepe/aplicar.sh
 ```
 
-## Después de actualizar el CRM
+## Actualizar a una versión nueva del CRM
 
-La actualización puede devolver algunos textos a su versión de fábrica. Vuelve a aplicar la personalización:
+No usar el botón de actualizar de la pantalla: instala las imágenes oficiales, sin traducciones. El agente que lo ejecuta (`agent.sh`, en el crontab) está desactivado en el servidor.
 
-```bash
-cd /opt/deskcommcrm && bash hostgator-setup-kit/update.sh
-/opt/atiendepe/aplicar.sh
-```
+1. En el fork: `git fetch upstream --tags`, `git merge vX.Y.Z` en la rama `atiendepe` y subir.
+2. Buscar textos nuevos con `pnpm exec tsx atiendepe/herramientas/textos-sin-espanol.ts` y completar `traducciones.tsv`.
+3. En el servidor, compilar `Dockerfile` (con `--build-arg NODE_HEAP_MB=8192`) y `Dockerfile.worker` como `atiendepe/app:X.Y.Z` y `atiendepe/worker:X.Y.Z`, ambos con `--build-arg APP_VERSION=X.Y.Z`.
+4. `bash hostgator-setup-kit/update.sh --to vX.Y.Z` (hace copia de seguridad y migra la base).
+5. Poner `APP_IMAGE` y `WORKER_IMAGE` de `.env` en las imágenes propias, `docker compose ... up -d app worker` y ejecutar `aplicar.sh`.
 
 `aplicar.sh` manda sobre lo que se cambie en `/admin/marca`: los cambios de marca se hacen en `marca/`.
 
