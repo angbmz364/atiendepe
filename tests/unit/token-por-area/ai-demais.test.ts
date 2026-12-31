@@ -198,7 +198,7 @@ function bancoComAsDuasOrganizacoes(): Record<string, Linha[]> {
 const CASOS: Caso[] = [
   { caminho: "/api/v1/ai/automatico-ativo", metodo: "GET", papel: "agent", escopo: "config:read", rota: () => import("@/app/api/v1/ai/automatico-ativo/route") },
   { caminho: "/api/v1/ai/budget", metodo: "GET", papel: "manager", escopo: "config:read", rota: () => import("@/app/api/v1/ai/budget/route"), semConsultaDireta: true },
-  { caminho: "/api/v1/ai/budget", metodo: "PATCH", papel: "admin", escopo: "config:write", rota: () => import("@/app/api/v1/ai/budget/route"), corpo: { monthly_limit_cents: 5000 }, escreve: true, auditoria: "ai.budget_limit_changed" },
+  // AtiendePeru: PATCH /ai/budget ya no admite token; el límite lo fija solo el dueño de la plataforma.
   { caminho: "/api/v1/ai/evolution", metodo: "GET", papel: "manager", escopo: "config:read", rota: () => import("@/app/api/v1/ai/evolution/route") },
   { caminho: "/api/v1/ai/guardrail-layers", metodo: "PUT", papel: "admin", escopo: "config:write", rota: () => import("@/app/api/v1/ai/guardrail-layers/route"), corpo: { layer: "promessa_semantica", enabled: false }, escreve: true, auditoria: "ai.guardrail_layer_changed" },
   { caminho: "/api/v1/ai/mapas", metodo: "GET", papel: "manager", escopo: "config:read", rota: () => import("@/app/api/v1/ai/mapas/route") },

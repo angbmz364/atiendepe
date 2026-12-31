@@ -40,13 +40,14 @@ const ADMIN = "11111111-1111-4111-8111-111111111111";
 
 const H72_MS = 72 * 60 * 60 * 1000;
 
-function sessao(papel: Role) {
+function sessao(papel: Role, plataforma = true) {
   const user: AuthUser = {
     id: ADMIN,
     email: "admin@example.com",
     full_name: "Admin",
     avatar_url: null,
-    is_platform_admin: false,
+    is_platform_admin: plataforma,
+    platform_admin_scope: plataforma ? ("full" as const) : undefined,
     idioma: "pt-BR" as const,
     organizations: [{ organization_id: ORG, organization_name: "Org", role: papel }],
   };
@@ -666,3 +667,18 @@ vi.mock("@/lib/impersonate/support", async (importOriginal) => ({
   requireSupportWrite: vi.fn(async () => null),
   authenticatedSessionId: vi.fn(async () => "f2200000-0000-4000-8000-000000000099"),
 }));
+
+describe("AtiendePeru: el límite de IA es de la plataforma", () => {
+  it("el admin de un negocio no puede cambiarlo", async () => {
+    sessao("admin", false);
+    const { PATCH } = await import("@/app/api/v1/ai/budget/route");
+    const res = await PATCH(
+      new NextRequest("http://localhost/api/v1/ai/budget", {
+        method: "PATCH",
+        body: JSON.stringify({ monthly_limit_cents: 999999 }),
+      }),
+    );
+    expect(res.status).toBe(403);
+    expect(createAdminClient).not.toHaveBeenCalled();
+  });
+});

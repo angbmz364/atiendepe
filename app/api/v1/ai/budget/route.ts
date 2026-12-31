@@ -44,6 +44,7 @@ import {
   type ModoDeOrcamento,
 } from "@/lib/agent-engine/edge/llm/orcamento";
 import { logger } from "@/lib/logger";
+import { escreveComoPlatformAdmin } from "@/lib/auth/types";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { traduzir } from "@/lib/i18n/dicionario";
 
@@ -118,34 +119,22 @@ export async function GET(req: NextRequest): Promise<Response> {
   return ok(status, { requestId });
 }
 
+function soloPlataforma(requestId: string): Response {
+  return fail("forbidden_role", "El límite de IA lo define AtiendePe. Escríbenos para cambiarlo.", 403, { requestId });
+}
+
 export async function PATCH(req: NextRequest): Promise<Response> {
   const supportDenied = await requireSupportWrite();
   if (supportDenied) return supportDenied;
 
   const requestId = randomUUID();
-  let quem: QuemChama;
-  if (extractBearer(req.headers.get("authorization"))) {
-    const authz = await resolveAuthDual(req, {
-      requestId,
-      resource: "ai_budget",
-      role: "admin",
-      scope: "config:write",
-      tokenRole: "admin",
-    });
-    if (!authz.ok) return authz.response;
-    const teto = await tetoDeEscritaDoToken(authz, "ai_budget", requestId);
-    if (teto) return teto;
-    quem = {
-      idioma: authz.idioma ?? IDIOMA_PADRAO,
-      orgId: authz.organizationId,
-      autor: authz.actor.type === "user" ? authz.actor.id : null,
-      apiTokenId: authz.apiTokenId ?? null,
-    };
-  } else {
-    const authz = await requireRole("admin", { requestId, resource: "ai_budget" });
-    if (!authz.ok) return authz.response;
-    quem = { idioma: authz.user.idioma, orgId: authz.org.orgId, autor: authz.user.id, apiTokenId: null };
-  }
+  // AtiendePeru: la IA se paga con la clave de la plataforma, así que el límite lo
+  // fija solo su dueño. Ni el admin del negocio ni su token de integración.
+  if (extractBearer(req.headers.get("authorization"))) return soloPlataforma(requestId);
+  const authz = await requireRole("admin", { requestId, resource: "ai_budget" });
+  if (!authz.ok) return authz.response;
+  if (!escreveComoPlatformAdmin(authz.user)) return soloPlataforma(requestId);
+  const quem: QuemChama = { idioma: authz.user.idioma, orgId: authz.org.orgId, autor: authz.user.id, apiTokenId: null };
   const t = (texto: string) => traduzir(texto, quem.idioma);
   const activeOrg = { orgId: quem.orgId };
 

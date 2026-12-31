@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 
 import { requireAuth, resolveActiveOrg } from "@/lib/auth/server";
-import { ROLE_RANK } from "@/lib/auth/types";
+import { ROLE_RANK, escreveComoPlatformAdmin } from "@/lib/auth/types";
 import { createClient } from "@/lib/supabase/server";
 import { BudgetCard } from "@/components/ai/BudgetCard";
 import { Card } from "@/components/ui/card";
@@ -99,7 +99,8 @@ export default async function AiUsagePage({ searchParams }: PageProps) {
   };
 
   const budget = await getBudgetStatus(activeOrg.orgId);
-  const isAdmin = ROLE_RANK[activeOrg.role] >= ROLE_RANK.admin;
+  // AtiendePeru: solo el dueño de la plataforma edita el límite de IA.
+  const isAdmin = escreveComoPlatformAdmin(user);
   const idioma = user.idioma;
 
   // Aviso de contexto caro (#4123): a fatia das chamadas de turno acima de 100
