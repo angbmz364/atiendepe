@@ -16,6 +16,8 @@ WORKDIR /app
 RUN corepack enable && corepack prepare pnpm@9.15.9 --activate
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# AtiendePeru: el código queda como el original; las traducciones se aplican aquí
+RUN node_modules/.bin/tsx atiendepe/herramientas/aplicar-traducciones.ts
 
 # IMAGEM GENÉRICA: os NEXT_PUBLIC_* recebem placeholders no build. Os valores
 # REAIS do usuário são injetados em RUNTIME — no browser via <PublicEnvScript/>

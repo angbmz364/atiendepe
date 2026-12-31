@@ -33,6 +33,8 @@ COPY patches ./patches
 RUN pnpm install --frozen-lockfile
 
 COPY . .
+# AtiendePeru: el código queda como el original; las traducciones se aplican aquí
+RUN node_modules/.bin/tsx atiendepe/herramientas/aplicar-traducciones.ts
 
 # A versão por ÚLTIMO. Declarada antes do `pnpm install`, como estava, a
 # instrução `ARG` entrava na chave de cache de tudo o que vem depois e a
