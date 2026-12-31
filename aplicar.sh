@@ -30,7 +30,7 @@ subir() {
   printf '%s' "$ruta"
 }
 LOGO="$(subir "$AQUI/marca/logo.png")"; ICONO="$(subir "$AQUI/marca/icono.png")"
-sql marca.sql -v nombre="$NOMBRE" -v color="$COLOR" -v logo="$LOGO" -v icono="$ICONO" \
+sql marca.sql -v nombre="$MARCA_NOMBRE" -v color="$MARCA_COLOR" -v logo="$LOGO" -v icono="$ICONO" \
   -v claro="$(cat "$AQUI/marca/claro.css")" -v oscuro="$(cat "$AQUI/marca/oscuro.css")"
 
 # El .env es la reserva de la marca; solo se recrea la app si algo cambió
@@ -38,8 +38,8 @@ antes="$(sha256sum "$CRM/.env")"
 cd "$CRM"
 # shellcheck disable=SC1091,SC2034
 set +u; PROJECT_DIR="$CRM"; source hostgator-setup-kit/_common.sh
-set_env_var .env APP_NAME "$NOMBRE"
-set_env_var .env APP_ACCENT_HEX "$COLOR"
+set_env_var .env APP_NAME "$MARCA_NOMBRE"
+set_env_var .env APP_ACCENT_HEX "$MARCA_COLOR"
 set_env_var .env APP_LOCALE es
 set_env_var .env DESKCOMM_IDIOMA_CLI es
 if [ "$antes" != "$(sha256sum "$CRM/.env")" ]; then load_env .env; dc up -d app worker; fi
