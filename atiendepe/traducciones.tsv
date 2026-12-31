@@ -87,3 +87,78 @@ Mudar os motivos de perda de um funil	Cambiar los motivos de pérdida de un embu
 Acrescenta ou tira opções da lista que aparece quando alguém marca um negócio como perdido. Os negócios já perdidos continuam com o motivo que tinham.	Agrega o quita opciones de la lista que aparece cuando alguien marca un negocio como perdido. Los negocios ya perdidos conservan el motivo que tenían.
 Mostra se cada número de WhatsApp está conectado, o motivo quando caiu e desde quando, para avisar quem precisa reconectar com o celular.	Muestra si cada número de WhatsApp está conectado, el motivo de la caída y desde cuándo, para avisar a quien deba reconectarlo con el celular.
 Mostra, por número de WhatsApp, os textos que o celular conectado manda sozinho (como o aviso de outro sistema) e que a IA não trata como uma pessoa assumindo a conversa.	Muestra, por número de WhatsApp, los textos que el celular conectado envía solo (como el aviso de otro sistema) y que la IA no interpreta como una persona tomando la conversación.
+Escolhe quais textos enviados pelo celular conectado não calam a IA, como o aviso automático de outro sistema ligado ao mesmo número. Quem digitar esse trecho à mão também é ignorado.	Elige qué textos enviados por el celular conectado no silencian a la IA, como el aviso automático de otro sistema vinculado al mismo número. Quien escriba ese fragmento a mano también es ignorado.
+Troca o nome de uma coluna do funil, muda o lugar dela na ordem, define em qual delas o negócio é dado como fechado ou perdido, ajusta a chance de fechamento que a previsão do funil usa, define há quanto tempo sem movimento a etapa é considerada esfriando e escreve o critério da etapa, o texto que diz quando um negócio entra nela.	Cambia el nombre de una columna del embudo, mueve su posición, define en cuál se da el negocio por cerrado o perdido, ajusta la probabilidad de cierre que usa la proyección, define tras cuánto tiempo sin movimiento la etapa se considera fría y escribe el criterio de la etapa: el texto que indica cuándo entra un negocio en ella.
+Lista as receitas prontas da conexão (ex.: produtos do WooCommerce, ou o conteúdo de qualquer tipo de post de um site WordPress) e executa uma delas com filtros, para o assistente responder ao cliente com o dado real do banco de origem — só leitura.	Lista las consultas listas de la conexión (p. ej., productos de WooCommerce o el contenido de cualquier tipo de entrada de un sitio WordPress) y ejecuta una con filtros, para que el asistente responda al cliente con el dato real de la base de origen, solo lectura.
+Iniciar um acompanhamento configurado	Iniciar un seguimiento configurado
+Coloca o cliente num acompanhamento já montado na tela, que decide quando falar, o que dizer e quando parar.	Coloca al cliente en un seguimiento ya armado en la pantalla, que decide cuándo hablar, qué decir y cuándo parar.
+Listar tarefas da equipe	Listar tareas del equipo
+Consulta a lista de tarefas pendentes e agendamentos internos com filtros de prazo e setor.	Consulta la lista de tareas pendientes y citas internas con filtros de plazo y área.
+Atualizar tarefa da equipe	Actualizar una tarea del equipo
+Altera o status (ex: concluída), prazo, prioridade, responsável ou detalhes de uma tarefa.	Cambia el estado (p. ej., completada), plazo, prioridad, responsable o detalles de una tarea.
+Apagar uma tarefa	Borrar una tarea
+Remove a tarefa de vez, sem deixar registro de que ela existiu — não dá para desfazer. Para encerrar o trabalho, prefira concluir.	Elimina la tarea definitivamente, sin dejar registro de que existió; no se puede deshacer. Para cerrar el trabajo, es mejor completarla.
+Criar tarefa da equipe	Crear una tarea del equipo
+Agenda uma tarefa ou retorno vinculado a um cliente, atendimento ou negócio com prazo e responsável.	Agenda una tarea o devolución vinculada a un cliente, atención o negocio, con plazo y responsable.
+O endereço tem no máximo ${MAX_URL_DA_FERRAMENTA} caracteres.	La dirección admite como máximo ${MAX_URL_DA_FERRAMENTA} caracteres.
+Para seguir com a locação, vou te enviar a lista de documentos necessários. Assim que tiver tudo em mãos, damos andamento.	Para continuar con el alquiler, te enviaré la lista de documentos necesarios. Apenas tengas todo, seguimos con el trámite.
+Falar com o corretor	Hablar con el asesor
+Vou chamar o corretor responsável para falar com você. Ele continua o atendimento por aqui mesmo.	Voy a llamar al asesor responsable para que hable contigo. Seguirá la atención por aquí mismo.
+Pedir detalhes do orçamento	Pedir detalles del presupuesto
+Para preparar um orçamento preciso, me conte o que você precisa, onde é o serviço e o prazo desejado.	Para preparar un presupuesto preciso, cuéntame qué necesitas, dónde es el servicio y el plazo que deseas.
+Prazo do orçamento	Plazo del presupuesto
+Seu orçamento fica pronto em até dois dias úteis depois que recebermos os detalhes do serviço.	Tu presupuesto estará listo en un máximo de dos días hábiles después de que recibamos los detalles del servicio.
+Posso agendar uma visita técnica para avaliar o local. Qual dia e horário funcionam para você?	Puedo agendar una visita técnica para evaluar el lugar. ¿Qué día y hora te convienen?
+Link da inscrição	Enlace de inscripción
+Te envio o link da inscrição por aqui. Se ficar alguma dúvida no preenchimento, é só responder esta mensagem.	Te envío el enlace de inscripción por aquí. Si tienes alguna duda al completarlo, solo responde este mensaje.
+Pode perguntar sobre o conteúdo, a duração e o formato do curso. Eu respondo com o que está na programação oficial.	Puedes preguntar sobre el contenido, la duración y el formato del curso. Te respondo con lo que está en el programa oficial.
+Falar com a equipe	Hablar con el equipo
+Vou chamar uma pessoa da equipe para falar com você. Ela continua o atendimento por aqui.	Voy a llamar a una persona del equipo para que hable contigo. Seguirá la atención por aquí.
+Posso te enviar o catálogo com os produtos e os preços. Me diga qual categoria você procura.	Puedo enviarte el catálogo con los productos y precios. Dime qué categoría buscas.
+Aceitamos as formas de pagamento combinadas com a loja. Me diga qual prefere, que eu confirmo as condições.	Aceptamos las formas de pago acordadas con la tienda. Dime cuál prefieres y te confirmo las condiciones.
+O prazo de entrega depende da sua região e do produto escolhido. Me informe o CEP para eu confirmar.	El plazo de entrega depende de tu zona y del producto elegido. Indícame tu distrito para confirmarlo.
+Primeiro atendimento	Primera atención
+Olá! Obrigado pelo contato. Me conte em poucas palavras o que você procura, que eu já te ajudo.	¡Hola! Gracias por escribirnos. Cuéntame en pocas palabras qué buscas y te ayudo.
+Posso esclarecer as dúvidas mais comuns sobre atendimento, prazos e valores. O que você gostaria de saber?	Puedo resolver las dudas más comunes sobre atención, plazos y precios. ¿Qué te gustaría saber?
+Falar com uma pessoa	Hablar con una persona
+Vou chamar alguém da equipe para falar com você. O atendimento continua por aqui mesmo.	Voy a llamar a alguien del equipo para que hable contigo. La atención continúa por aquí mismo.
+Escolha ao menos uma resposta rápida para aplicar.	Elige al menos una respuesta rápida para aplicar.
+A configuração leva no máximo ${MAXIMO_DE_RESPOSTAS} respostas rápidas.	La configuración admite como máximo ${MAXIMO_DE_RESPOSTAS} respuestas rápidas.
+A resposta ${n} precisa de um título.	La respuesta ${n} necesita un título.
+A resposta ${n} precisa de um texto para enviar.	La respuesta ${n} necesita un texto para enviar.
+Olá! Passando para confirmar o seu horário. Pode responder SIM para confirmar ou remarcar, se precisar.	¡Hola! Te escribo para confirmar tu cita. Responde SÍ para confirmarla, o reprográmala si lo necesitas.
+Endereço e horários	Dirección y horarios
+Posso te enviar o endereço e os horários de atendimento. Qual dia fica melhor para você?	Puedo enviarte la dirección y los horarios de atención. ¿Qué día te conviene más?
+Lembrete do seu horário marcado. Chegue com alguns minutos de antecedência e avise se não puder comparecer.	Recordatorio de tu cita. Llega unos minutos antes y avísanos si no puedes asistir.
+Posso agendar uma visita ao imóvel. Me diga o melhor dia e período, que eu confirmo com o corretor.	Puedo agendar una visita al inmueble. Dime el mejor día y horario, y lo confirmo con el asesor.
+Documentos para locação	Documentos para el alquiler
+Vai levar	Lo va a llevar
+Não comprou	No compró
+Quer agendar	Quiere agendar
+Escolhendo horário	Eligiendo horario
+Não vai marcar	No va a agendar
+Novo interessado	Nuevo interesado
+Fechou negócio	Cerró el negocio
+Pedido novo	Pedido nuevo
+Não fechou	No cerró
+Quer entrar	Quiere entrar
+Fechando condições	Cerrando condiciones
+O quadro precisa de um nome.	El tablero necesita un nombre.
+Um quadro com ${p.etapas.length} ${p.etapas.length === 1 ? "coluna" : "colunas"} não conta a história de uma venda — o mínimo é ${MIN_ETAPAS}.	Un tablero con ${p.etapas.length} ${p.etapas.length === 1 ? "columna" : "columnas"} no cuenta la historia de una venta: el mínimo es ${MIN_ETAPAS}.
+Falta a coluna onde o negócio é fechado.	Falta la columna donde se cierra el negocio.
+Falta a coluna de quem não fechou.	Falta la columna de quien no cerró.
+não achei a configuração do seu funcionário	no encontré la configuración de tu empleado
+seu funcionário está sem modelo definido	tu empleado no tiene un modelo definido
+não consegui usar a chave cadastrada	no pude usar la clave registrada
+esta instalação não tem chave de ${provider}	esta instalación no tiene clave de ${provider}
+o modelo do seu funcionário não está incluído no plano desta empresa	el modelo de tu empleado no está incluido en el plan de esta empresa
+Negócio: ${ctx.nome}	Negocio: ${ctx.nome}
+Cada coluna tem "nome" (o que aparece no topo) e "passo", que diz quando o atendente move o cliente para lá:	Cada columna tiene "nome" (lo que aparece arriba) y "passo", que indica cuándo quien atiende mueve allí al cliente:
+Exemplo do formato (é de outro negócio — não copie os nomes, adapte ao "${ctx.nome}"):	Ejemplo del formato (es de otro negocio: no copies los nombres, adáptalos a "${ctx.nome}"):
+"new" — acabou de chamar, ninguém respondeu ainda	"new" — acaba de escribir, nadie respondió todavía
+"qualifying" — está entendendo o que a pessoa precisa	"qualifying" — se está entendiendo lo que la persona necesita
+"negotiating" — está fechando preço, horário ou condições	"negotiating" — se está acordando precio, horario o condiciones
+"won" — fechou (exatamente UMA coluna)	"won" — cerró (exactamente UNA columna)
+"lost" — não fechou (exatamente UMA coluna)	"lost" — no cerró (exactamente UNA columna)
+null — coluna que só uma pessoa move, sem equivalente no atendimento	null — columna que solo mueve una persona, sin equivalente en la atención
+Você monta o quadro de clientes de um negócio brasileiro que atende por WhatsApp. Escreva do jeito que o DONO fala, não como um manual de vendas: nada de "prospecção", "MQL", "nutrição" ou "fundo de funil". Cada coluna é um momento concreto do atendimento dele. Responda APENAS com o JSON, sem comentário e sem crases.	Armas el tablero de clientes de un negocio peruano que atiende por WhatsApp. Escribe como habla el DUEÑO, no como un manual de ventas: nada de "prospección", "MQL", "nutrición" o "fondo del embudo". Cada columna es un momento concreto de su atención. Escribe los nombres en español. Responde SOLO con el JSON, sin comentarios ni comillas invertidas.
