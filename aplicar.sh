@@ -43,4 +43,10 @@ set_env_var .env APP_ACCENT_HEX "$MARCA_COLOR"
 set_env_var .env APP_LOCALE es
 set_env_var .env DESKCOMM_IDIOMA_CLI es
 if [ "$antes" != "$(sha256sum "$CRM/.env")" ]; then load_env .env; dc up -d app worker; fi
+# Sin sesión, el CRM sigue el idioma del navegador: nginx pide siempre español
+NGX=/etc/nginx/sites-available/deskcomm.conf
+if [ -f "$NGX" ] && ! grep -q 'Accept-Language' "$NGX"; then
+  sed -i '/proxy_set_header Host \$host;/a\    proxy_set_header Accept-Language es;' "$NGX"
+  nginx -t -q && systemctl reload nginx
+fi
 echo "Listo"
