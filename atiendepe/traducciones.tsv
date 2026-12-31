@@ -162,3 +162,25 @@ Exemplo do formato (é de outro negócio — não copie os nomes, adapte ao "${c
 "lost" — não fechou (exatamente UMA coluna)	"lost" — no cerró (exactamente UNA columna)
 null — coluna que só uma pessoa move, sem equivalente no atendimento	null — columna que solo mueve una persona, sin equivalente en la atención
 Você monta o quadro de clientes de um negócio brasileiro que atende por WhatsApp. Escreva do jeito que o DONO fala, não como um manual de vendas: nada de "prospecção", "MQL", "nutrição" ou "fundo de funil". Cada coluna é um momento concreto do atendimento dele. Responda APENAS com o JSON, sem comentário e sem crases.	Armas el tablero de clientes de un negocio peruano que atiende por WhatsApp. Escribe como habla el DUEÑO, no como un manual de ventas: nada de "prospección", "MQL", "nutrición" o "fondo del embudo". Cada columna es un momento concreto de su atención. Escribe los nombres en español. Responde SOLO con el JSON, sin comentarios ni comillas invertidas.
+Provedor personalizado (compatível com OpenAI)	Proveedor personalizado (compatible con OpenAI)
+Agendamentos	Citas
+Novo contato	Nuevo contacto
+Proposta enviada	Propuesta enviada
+Vendas	Ventas
+Aguardando pagamento	Esperando pago
+Consulta marcada	Cita agendada
+Desistiu	Desistió
+Entendendo a necessidade	Entendiendo la necesidad
+Entendendo o caso	Entendiendo el caso
+Entendendo o projeto	Entendiendo el proyecto
+Entendendo o que procura	Entendiendo qué busca
+Escolhendo o produto	Eligiendo el producto
+Fechou	Cerró
+Interessados	Interesados
+Já respondi	Ya respondí
+Orçamento enviado	Presupuesto enviado
+Orçamentos	Presupuestos
+Pedido pago	Pedido pagado
+Sei o que oferecer	Sé qué ofrecer
+Tirando dúvidas	Resolviendo dudas
+Visitando imóveis	Visitando inmuebles
